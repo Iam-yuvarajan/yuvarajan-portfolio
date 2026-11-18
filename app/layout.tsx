@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { contactInfo, person, socials } from '@/data/portfolio';
-import { CursorGlow, Header, ParticleField, QuickNav, SocialRail } from '@/components/site/Chrome';
+import { CursorGlow, Header, ParticleField, QuickNav, SocialRail, ThemeToggle } from '@/components/site/Chrome';
 import './globals.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-six-blue-80.vercel.app';
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
-  colorScheme: 'dark',
+  themeColor: '#fcf6f4',
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
 };
@@ -47,7 +47,7 @@ const personLd = {
     addressRegion: 'Tamil Nadu',
     addressCountry: 'IN',
   },
-  sameAs: [socials.github, socials.linkedin, socials.leetcode, socials.instagram],
+  sameAs: [socials.github, socials.linkedin, socials.leetcode, socials.huggingface],
 };
 
 const websiteLd = {
@@ -63,6 +63,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('yj-portfolio-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- global stylesheet in the root layout */}
@@ -77,6 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">Skip to content</a>
         <ParticleField />
         <Header />
+        <ThemeToggle />
         <SocialRail />
         <QuickNav />
         <CursorGlow />

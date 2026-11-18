@@ -6,6 +6,10 @@ const listeners = new Set<(theme: Theme) => void>();
 export function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.theme = theme;
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    theme === 'dark' ? '#000000' : '#fcf6f4',
+  );
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -16,8 +20,13 @@ export function applyTheme(theme: Theme) {
 
 export function currentTheme(): Theme {
   if (typeof document === 'undefined') return 'light';
-  const saved = document.documentElement.dataset.theme || localStorage.getItem(STORAGE_KEY);
-  return saved === 'dark' ? 'dark' : 'light';
+  const theme = document.documentElement.dataset.theme;
+  if (theme === 'dark' || theme === 'light') return theme;
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
 }
 
 export function toggleTheme(): Theme {

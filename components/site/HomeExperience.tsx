@@ -3,25 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { contactInfo, person, socials } from '@/data/portfolio';
-import { ArrowLeftIcon, GithubIcon, LinkedinIcon } from '@/components/ref/Icons';
-
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="home-social-icon">
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
-
-function LeetcodeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="home-social-icon">
-      <path d="M13.48 0a1.38 1.38 0 0 0-.96.44L7.12 6.23l-3.86 4.12a5.3 5.3 0 0 0-1.2 2.11 5.6 5.6 0 0 0-.06 2.87c.1.36.22.7.4 1.02.32.64.76 1.24 1.3 1.78l4.27 4.2.04.03a5.8 5.8 0 0 0 8.06-.07l2.4-2.4a1.38 1.38 0 0 0-1.96-1.95l-2.4 2.39a3.02 3.02 0 0 1-4.2.04l-4.28-4.2a2.52 2.52 0 0 1-.88-1.79 2.7 2.7 0 0 1 .07-.52c.12-.42.35-.81.68-1.16L9.13 8.12c1.06-1.14 3.2-1.28 4.43-.28l3.5 2.83a1.38 1.38 0 0 0 1.73-2.15l-3.5-2.83c-.8-.65-1.77-1.04-2.77-1.2l2.02-2.16A1.38 1.38 0 0 0 13.48 0Zm-2.87 12.82a1.38 1.38 0 0 0 0 2.76h9.18a1.38 1.38 0 0 0 0-2.76Z" />
-    </svg>
-  );
-}
+import {
+  ArrowLeftIcon,
+  GithubIcon,
+  HuggingFaceIcon,
+  LeetcodeIcon,
+  LinkedinIcon,
+  ResumeIcon,
+} from '@/components/ref/Icons';
 
 /** Distinctive Quantum Core emblem featuring Yuvarajan's YJ monogram and orbital rings */
 function QuantumCoreIcon({ size = 180 }: { size?: number }) {
@@ -95,33 +84,33 @@ export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: 
 
       {/* Left Vertical Rail */}
       <div className={`home-rail-left ${open ? 'is-open' : ''}`}>
-        <a className="home-rail-link home-resume-link" href={contactInfo.resume} target="_blank" rel="noopener noreferrer">
-          Resume
+        <a className="home-rail-link home-resume-link" href="/resume" aria-label="View resume" title="View resume">
+          <ResumeIcon size={20} />
         </a>
         <Link className="home-rail-link home-projects-link" href="/work">
           Projects
         </Link>
-        <div className="home-socials">
-          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <LinkedinIcon size={20} />
-          </a>
-          <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <GithubIcon size={20} />
-          </a>
-          <a href={socials.leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
-            <LeetcodeIcon />
-          </a>
-          <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <InstagramIcon />
-          </a>
-          <span className="home-socials-line" />
-        </div>
       </div>
 
-      {/* Right Vertical Rail */}
+      <nav className="home-socials" aria-label="Social links">
+        <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <LinkedinIcon size={20} />
+        </a>
+        <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <GithubIcon size={20} />
+        </a>
+        <a href={socials.leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+          <LeetcodeIcon size={20} />
+        </a>
+        <a href={socials.huggingface} target="_blank" rel="noopener noreferrer" aria-label="Hugging Face">
+          <HuggingFaceIcon size={20} />
+        </a>
+      </nav>
+
+      {/* Feats sits above the social dock */}
       <div className="home-rail-right">
         <Link className="home-rail-link home-feats-link" href="/experience">
-          Journey
+          Feats
         </Link>
       </div>
 

@@ -2,10 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { contactInfo, nav, person, socials } from '@/data/portfolio';
-import { ArrowLeftIcon, GithubIcon, LinkedinIcon, MailIcon, YinYangIcon } from '@/components/ref/Icons';
+import {
+  ArrowLeftIcon,
+  GithubIcon,
+  HuggingFaceIcon,
+  LeetcodeIcon,
+  LinkedinIcon,
+  MailIcon,
+  ResumeIcon,
+  YinYangIcon,
+} from '@/components/ref/Icons';
+import { getServerThemeSnapshot, getThemeSnapshot, subscribeTheme, toggleTheme } from '@/components/ref/theme';
 
 /* -------------------------------------------------------------- particles */
 
@@ -95,44 +105,62 @@ export function Header() {
   );
 }
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="social-icon">
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
-function LeetcodeIcon() {
+  useEffect(() => {
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#000000' : '#fcf6f4',
+    );
+  }, [theme]);
+
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="social-icon">
-      <path d="M13.48 0a1.38 1.38 0 0 0-.96.44L7.12 6.23l-3.86 4.12a5.3 5.3 0 0 0-1.2 2.11 5.6 5.6 0 0 0-.06 2.87c.1.36.22.7.4 1.02.32.64.76 1.24 1.3 1.78l4.27 4.2.04.03a5.8 5.8 0 0 0 8.06-.07l2.4-2.4a1.38 1.38 0 0 0-1.96-1.95l-2.4 2.39a3.02 3.02 0 0 1-4.2.04l-4.28-4.2a2.52 2.52 0 0 1-.88-1.79 2.7 2.7 0 0 1 .07-.52c.12-.42.35-.81.68-1.16L9.13 8.12c1.06-1.14 3.2-1.28 4.43-.28l3.5 2.83a1.38 1.38 0 0 0 1.73-2.15l-3.5-2.83c-.8-.65-1.77-1.04-2.77-1.2l2.02-2.16A1.38 1.38 0 0 0 13.48 0Zm-2.87 12.82a1.38 1.38 0 0 0 0 2.76h9.18a1.38 1.38 0 0 0 0-2.76Z" />
-    </svg>
+    <button
+      type="button"
+      className="site-theme-toggle"
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} colors`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} colors (T)`}
+      onClick={() => toggleTheme()}
+    >
+      {theme === 'dark' ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z" />
+        </svg>
+      )}
+    </button>
   );
 }
 
 export function SocialRail() {
-  const pathname = usePathname();
-  if (pathname === '/') return null;
-
   const links = [
     { label: 'LinkedIn', href: socials.linkedin, icon: <LinkedinIcon size={18} /> },
     { label: 'GitHub', href: socials.github, icon: <GithubIcon size={18} /> },
-    { label: 'LeetCode', href: socials.leetcode, icon: <LeetcodeIcon /> },
-    { label: 'Instagram', href: socials.instagram, icon: <InstagramIcon /> },
+    { label: 'LeetCode', href: socials.leetcode, icon: <LeetcodeIcon size={18} /> },
+    { label: 'Hugging Face', href: socials.huggingface, icon: <HuggingFaceIcon size={18} /> },
     { label: 'Email', href: `mailto:${contactInfo.email}`, icon: <MailIcon size={18} /> },
+    { label: 'View resume', href: '/resume', icon: <ResumeIcon size={18} /> },
   ];
 
   return (
-    <nav className="social-rail" aria-label="Social links">
-      {links.map((link) => (
-        <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={link.label}>
-          {link.icon}
-        </a>
-      ))}
-    </nav>
+    <div className="social-dock">
+      <Link className="social-dock__feats" href="/experience">
+        <span className="social-dock__feats-label">Feats</span>
+        <span className="social-dock__feats-rule" aria-hidden="true" />
+      </Link>
+      <nav className="social-rail" aria-label="Social links">
+        {links.map((link) => (
+          <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={link.label}>
+            {link.icon}
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }
 

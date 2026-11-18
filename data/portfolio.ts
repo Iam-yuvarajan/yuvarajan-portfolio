@@ -31,7 +31,7 @@ export const socials = {
   github: 'https://github.com/Iam-yuvarajan',
   linkedin: 'https://www.linkedin.com/in/yuvarajan-j26/',
   leetcode: 'https://leetcode.com/u/yuvarajan_software',
-  instagram: 'https://www.instagram.com/_yuva._.rajan__/',
+  huggingface: 'https://huggingface.co/yuvarajan-pixel',
 };
 
 export type NavLink = { to: string; label: string; index: string; ghost: string };

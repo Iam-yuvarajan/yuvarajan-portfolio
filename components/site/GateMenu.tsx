@@ -7,7 +7,7 @@ import { GateMark } from './Chrome';
 
 const menu = [
   { label: 'Say hi..', href: `mailto:${contactInfo.email}`, external: true, script: true },
-  { label: 'Resume', href: contactInfo.resume, external: true, download: true },
+  { label: 'Resume', href: '/resume' },
   { label: 'Projects', href: '/work' },
   { label: 'Experience', href: '/experience' },
   { label: 'About', href: '/about' },
@@ -40,7 +40,7 @@ export default function GateMenu() {
 
             if (item.external) {
               return (
-                <a key={item.label} className={className} style={style} href={item.href} download={item.download ? contactInfo.resumeFile : undefined}>
+                <a key={item.label} className={className} style={style} href={item.href}>
                   {inner}
                 </a>
               );

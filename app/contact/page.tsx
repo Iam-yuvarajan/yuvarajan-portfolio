@@ -42,7 +42,7 @@ export default function ContactPage() {
         </dl>
         <div className="pill-row">
           <a className="pill" href={`mailto:${contactInfo.email}?subject=${encodeURIComponent(contactInfo.emailSubject)}`}>Email <LinkIcon size={14} /></a>
-          <a className="pill" href={contactInfo.resume} download={contactInfo.resumeFile}>Resume ↓</a>
+          <a className="pill" href="/resume">View resume ↗</a>
           <a className="pill" href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={17} /></a>
           <a className="pill" href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon size={17} /></a>
         </div>

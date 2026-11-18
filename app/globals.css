@@ -159,24 +159,6 @@ main { position: relative; z-index: 10; }
   align-items: flex-end;
   gap: 10px;
 }
-.social-dock__feats {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  transition: color 0.3s;
-}
-.social-dock__feats:hover { color: var(--paper); }
-.social-dock__feats-label {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-.social-dock__feats-rule { width: 36px; height: 1px; background: currentColor; }
 .social-rail {
   display: flex;
   align-items: center;
@@ -495,24 +477,6 @@ body[data-page="home"] {
   height: 20px;
 }
 
-/* Feats sits above the bottom-right social dock */
-.home-rail-right {
-  position: fixed;
-  right: clamp(20px, 4vw, 48px);
-  bottom: 68px;
-  z-index: 20;
-  color: #000000;
-}
-
-.home-rail-right .home-feats-link {
-  writing-mode: horizontal-tb;
-}
-
-.home-rail-right .home-feats-link:hover {
-  transform: scale(1.1);
-  opacity: 0.7;
-}
-
 /* Bottom Center Links */
 .home-bottom {
   position: fixed;
@@ -824,7 +788,6 @@ html[data-theme="dark"] .home-curtain { background-color: #fcf6f4; }
 html[data-theme="dark"] .home-logo,
 html[data-theme="dark"] .home-sayhi,
 html[data-theme="dark"] .home-rail-left,
-html[data-theme="dark"] .home-rail-right,
 html[data-theme="dark"] .home-bottom-link,
 html[data-theme="dark"] .home-socials { color: #fcf6f4; }
 html[data-theme="dark"] .home-brand-wrap.is-open .home-logo,
@@ -897,10 +860,6 @@ html[data-theme="dark"] .home-yinyang-button .yinyang-click-text { color: #fcf6f
     right: 16px;
     bottom: 86px;
     gap: 12px;
-  }
-  .home-rail-right {
-    right: 16px;
-    bottom: 128px;
   }
 }
 

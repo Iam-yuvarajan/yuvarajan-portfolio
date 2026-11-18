@@ -149,10 +149,6 @@ export function SocialRail() {
 
   return (
     <div className="social-dock">
-      <Link className="social-dock__feats" href="/experience">
-        <span className="social-dock__feats-label">Feats</span>
-        <span className="social-dock__feats-rule" aria-hidden="true" />
-      </Link>
       <nav className="social-rail" aria-label="Social links">
         {links.map((link) => (
           <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={link.label}>

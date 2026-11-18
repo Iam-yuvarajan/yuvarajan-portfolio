@@ -107,13 +107,6 @@ export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: 
         </a>
       </nav>
 
-      {/* Feats sits above the social dock */}
-      <div className="home-rail-right">
-        <Link className="home-rail-link home-feats-link" href="/experience">
-          Feats
-        </Link>
-      </div>
-
       {/* Bottom Center Navigation */}
       <div className="home-bottom">
         <Link className={`home-bottom-link home-about-link ${open ? 'is-open' : ''}`} href="/about">

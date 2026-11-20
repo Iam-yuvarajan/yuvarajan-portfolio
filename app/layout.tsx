@@ -4,7 +4,7 @@ import { contactInfo, person, socials } from '@/data/portfolio';
 import { CursorGlow, Header, ParticleField, QuickNav, SocialRail, ThemeToggle } from '@/components/site/Chrome';
 import './globals.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-six-blue-80.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://jyuvarajan26.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -17,6 +17,8 @@ function SkillGlyph({ icon }: { icon?: string }) {
   const glyphs: Record<string, string> = {
     send: '➤',
     sparkles: '✦',
+    hf: 'HF',
+    claude: 'CC',
     'circuit-board': '⌗',
     cpu: '▦',
     cloud: '☁',
@@ -29,7 +31,7 @@ export default function SkillsPage() {
   return (
     <PageShell index="04" ghost="SKILLS" title="Skills">
       <h1 className="page-title">Skills of {person.name}</h1>
-      <p className="page-intro">The tools I reach for — grouped by where they show up in my work.</p>
+      <p className="page-intro">My core stack in one place, with hardware and what I&apos;m learning kept separate.</p>
 
       <div className="skill-groups">
         {skillGroups.map((group) => (

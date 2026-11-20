@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { contactInfo, person, socials } from '@/data/portfolio';
 import {
   ArrowLeftIcon,
@@ -34,11 +35,8 @@ function QuantumCoreIcon({ size = 180 }: { size?: number }) {
 }
 
 export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen);
-
-  useEffect(() => {
-    if (defaultOpen) setOpen(true);
-  }, [defaultOpen]);
+  const open = defaultOpen;
+  const router = useRouter();
 
   useEffect(() => {
     document.body.dataset.page = 'home';
@@ -70,8 +68,8 @@ export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: 
         <button
           type="button"
           className="home-back-button"
-          onClick={() => setOpen(false)}
-          aria-label="Close introduction"
+          onClick={() => router.push('/')}
+          aria-label="Back to the click page"
         >
           <ArrowLeftIcon size={22} />
         </button>
@@ -143,12 +141,15 @@ export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: 
               <Link href="/about" className="home-intro-btn home-intro-btn--secondary">
                 About Me
               </Link>
+              <Link href="/intro" className="home-intro-btn home-intro-btn--secondary">
+                All pages
+              </Link>
             </div>
           </div>
           <div className="home-intro-sub home-intro-portrait">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/media/intro.png"
+              src="/media/avatar-zoom.png"
               alt={person.name}
               className="home-intro-pic"
             />
@@ -160,14 +161,14 @@ export default function HomeExperience({ defaultOpen = false }: { defaultOpen?: 
       <button
         type="button"
         className={`home-yinyang-button ${open ? 'is-open' : ''}`}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => router.push(open ? '/' : '/intro')}
         aria-expanded={open}
-        aria-label={open ? 'Close introduction' : 'Explore introduction'}
+        aria-label={open ? 'Back to the click page' : 'Open introduction'}
       >
         <div className="yinyang-spin">
           <QuantumCoreIcon size={open ? 96 : 190} />
         </div>
-        {!open && <span className="yinyang-click-text">explore portfolio</span>}
+        {!open && <span className="yinyang-click-text">click here</span>}
       </button>
     </div>
   );

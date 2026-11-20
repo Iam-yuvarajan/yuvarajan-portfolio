@@ -112,7 +112,7 @@ export const profile = {
 
 export const site = {
   /** Canonical public address, used for search engines (canonical URL, sitemap, Open Graph). */
-  url: 'https://jyuvarajan.vercel.app',
+  url: 'https://jyuvarajan26.vercel.app',
   /** Google/search title. Also the source of the Person entity name. */
   title: 'J Yuvarajan | AI Engineer',
   /** Search identity, using the same name order as the Google title. */

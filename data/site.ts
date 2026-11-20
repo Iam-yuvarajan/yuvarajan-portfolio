@@ -13,8 +13,8 @@ export const profile = {
   location: 'Hosur, Tamil Nadu, India',
   email: 'yuvarajan278@gmail.com',
   resume: '/Yuvarajan_J_Resume.pdf',
-  introImage: '/media/intro.png',
-  spaceman: '/media/spaceman.png',
+  introImage: '/media/avatar-zoom.png',
+  spaceman: '/media/avatar.png',
   availability: 'Open to AI roles · internships',
   timezone: 'IST (Asia/Kolkata)',
   replyTime: 'Within 24 hours',
@@ -29,7 +29,7 @@ export const profile = {
 };
 
 export const site = {
-  url: 'https://jyuvarajan.vercel.app',
+  url: 'https://jyuvarajan26.vercel.app',
   title: 'Yuvarajan J | AI Engineer',
   description:
     'Yuvarajan J is an AI engineer and ECE student from Hosur, Tamil Nadu. He builds AI tools and web apps with Python, JavaScript and LLMs, and was a Smart India Hackathon 2026 top 40 finalist.',
@@ -182,11 +182,19 @@ export const features: Feature[] = [
   },
   {
     id: 8,
-    title: 'SIH 2026 · participant certificate',
-    tags: ['Certificate', 'SIH 2026'],
-    date: 'Smart India Hackathon',
+    title: 'Python 3.4.3 · training certificate',
+    tags: ['Certificate', 'Python', 'IIT Bombay'],
+    date: 'EduPyramids · 12 June 2026',
     image: '/media/thumb-cert.svg',
-    href: '/media/YUVARAJAN-J-Participant-Certificate.pdf',
+    href: '/media/python-training-certificate.pdf',
+  },
+  {
+    id: 9,
+    title: 'JavaScript · training certificate',
+    tags: ['Certificate', 'JavaScript', 'IIT Bombay'],
+    date: 'EduPyramids · 14 November 2026',
+    image: '/media/thumb-js-cert.svg',
+    href: '/media/javascript-training-certificate.pdf',
   },
 ];
 

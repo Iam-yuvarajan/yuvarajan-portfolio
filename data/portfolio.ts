@@ -11,7 +11,7 @@ export const person = {
   roles: ['Vibe Coder', 'App Developer', 'Website Builder', 'AI Learner'],
   description:
     'Yuvarajan J is an Electronics and Communication Engineering student and developer building Python, web and AI projects, with a growing interest in cloud and cybersecurity.',
-  cutout: '/media/intro.png',
+  cutout: '/media/avatar.png',
 };
 
 export const contactInfo = {
@@ -48,7 +48,7 @@ export const about = {
   ghost: 'ABOUT',
   paragraphs: [
     "I'm an Electronics and Communication Engineering student who enjoys building software as much as understanding the hardware underneath it. Most of what I know comes from hands-on projects: writing Python, building websites, creating Telegram bots and using AI tools to turn rough ideas into things people can actually use.",
-    "I'm working toward a career in the IT industry. Alongside AI, I'm learning cloud technologies and cybersecurity, and I treat every project as a chance to learn something new. My goal is to keep turning ideas into practical solutions and to grow into a versatile IT professional.",
+    "I'm working toward a career as an aspiring AI Engineer. Alongside AI, I'm learning cloud technologies and cybersecurity, and I treat every project as a chance to learn something new. My goal is to keep turning ideas into practical solutions and to grow into a versatile AI Engineer.",
   ],
 };
 
@@ -115,26 +115,20 @@ const devicon = (slug: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Languages & Web',
+    title: 'Core stack',
     items: [
-      { name: 'Python', icon: devicon('python/python-original') },
-      { name: 'HTML', icon: devicon('html5/html5-original') },
-      { name: 'CSS', icon: devicon('css3/css3-original') },
+      { name: 'Python', note: 'Basic', icon: devicon('python/python-original') },
+      { name: 'HTML', note: 'Basic', icon: devicon('html5/html5-original') },
+      { name: 'CSS', note: 'Basic', icon: devicon('css3/css3-original') },
       { name: 'JavaScript', note: 'Basic', icon: devicon('javascript/javascript-original') },
-    ],
-  },
-  {
-    title: 'Tools & Platforms',
-    items: [
-      { name: 'Git', icon: devicon('git/git-original') },
-      { name: 'GitHub', icon: devicon('github/github-original'), invert: true },
-      { name: 'Telegram Bot API', icon: 'send' },
-    ],
-  },
-  {
-    title: 'AI & Vision',
-    items: [
-      { name: 'AI / LLM tools & prompting', icon: 'sparkles' },
+      { name: 'Git', note: 'Basic', icon: devicon('git/git-original') },
+      { name: 'GitHub', note: 'Basic', icon: devicon('github/github-original'), invert: true },
+      { name: 'VS Code', note: 'Basic', icon: devicon('vscode/vscode-original') },
+      { name: 'Docker', note: 'Basic', icon: devicon('docker/docker-original') },
+      { name: 'Hugging Face', note: 'Basic', icon: 'hf' },
+      { name: 'Claude Code', note: 'Basic', icon: 'claude' },
+      { name: 'Vibe coding', note: 'Basic', icon: 'sparkles' },
+      { name: 'AI / LLM tools & prompting', note: 'Basic', icon: 'sparkles' },
       { name: 'Computer Vision', note: 'Basic', icon: devicon('opencv/opencv-original') },
     ],
   },
@@ -146,7 +140,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'Currently learning',
+    title: 'Learning',
     items: [
       { name: 'Cloud', note: 'Learning', icon: 'cloud' },
       { name: 'Cybersecurity', note: 'Learning', icon: 'shield' },
@@ -163,6 +157,7 @@ export type Project = {
   domain: string;
   outcome: string;
   status: 'public' | 'private';
+  image: string;
   github?: string;
   live?: string;
 };
@@ -178,6 +173,7 @@ export const projects: Project[] = [
     domain: 'Conversational AI',
     outcome: 'Live voice companion with 3 relationship modes and persistent memory',
     status: 'public',
+    image: '/media/project-yuva.svg',
     live: 'https://yuva-ai.onrender.com/',
   },
   {
@@ -190,6 +186,7 @@ export const projects: Project[] = [
     domain: 'Retail automation',
     outcome: 'Multilingual text + voice orders with owner approval',
     status: 'public',
+    image: '/media/project-sollunga.svg',
     github: 'https://github.com/Iam-yuvarajan/solluga-ai',
   },
   {
@@ -202,6 +199,7 @@ export const projects: Project[] = [
     domain: 'Image security',
     outcome: 'SIH 2026, top 40 finalist in selection',
     status: 'public',
+    image: '/media/project-trust.svg',
     github: 'https://github.com/Iam-yuvarajan/Trust-CV-SIH',
   },
   {
@@ -214,5 +212,55 @@ export const projects: Project[] = [
     domain: 'Supply & industry',
     outcome: 'Working prototype, walkthrough on request',
     status: 'private',
+    image: '/media/project-discovery.svg',
+  },
+];
+
+export type Highlight = {
+  title: string;
+  meta: string;
+  image: string;
+  href: string;
+  external?: boolean;
+};
+
+export const highlights: Highlight[] = [
+  {
+    title: 'SIH 2026 · Top 40 finalist',
+    meta: 'Smart India Hackathon',
+    image: '/media/project-trust.svg',
+    href: '/experience',
+  },
+  {
+    title: 'LeetCode practice',
+    meta: 'yuvarajan_software',
+    image: '/media/thumb-code.svg',
+    href: socials.leetcode,
+    external: true,
+  },
+  {
+    title: 'Hugging Face models',
+    meta: 'yuvarajan-pixel',
+    image: '/media/thumb-ai.svg',
+    href: socials.huggingface,
+    external: true,
+  },
+  {
+    title: 'Résumé',
+    meta: 'View or download',
+    image: '/media/thumb-resume.svg',
+    href: contactInfo.resume,
+  },
+  {
+    title: 'Python 3.4.3 training certificate',
+    meta: 'EduPyramids · IIT Bombay',
+    image: '/media/thumb-cert.svg',
+    href: '/media/python-training-certificate.pdf',
+  },
+  {
+    title: 'JavaScript training certificate',
+    meta: 'EduPyramids · IIT Bombay',
+    image: '/media/thumb-js-cert.svg',
+    href: '/media/javascript-training-certificate.pdf',
   },
 ];

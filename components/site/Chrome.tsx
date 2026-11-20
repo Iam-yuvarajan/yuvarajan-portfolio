@@ -90,6 +90,7 @@ export function ParticleField() {
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   if (pathname === '/') return null;
 
   return (
@@ -98,9 +99,15 @@ export function Header() {
         {person.initials}
       </Link>
       <span className="eyebrow site-header__role">{person.eyebrowRole}</span>
-      <Link className="back-button" href="/" aria-label="Back to home">
+      <button
+        type="button"
+        className="back-button"
+        aria-label="Go back one step"
+        title="Go back"
+        onClick={() => router.back()}
+      >
         <ArrowLeftIcon size={24} />
-      </Link>
+      </button>
     </div>
   );
 }
@@ -340,6 +347,6 @@ export function CopyEmail() {
 
 /* ------------------------------------------------------------------- gate */
 
-export function GateMark() {
-  return <YinYangIcon size={96} />;
+export function GateMark({ size = 132 }: { size?: number }) {
+  return <YinYangIcon size={size} />;
 }

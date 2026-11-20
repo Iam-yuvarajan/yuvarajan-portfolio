@@ -58,15 +58,17 @@ export default function WorkGallery() {
 
   return (
     <>
-      <p className="page-intro">Four builds I&apos;m proudest of from <a href="https://jyuvarajan.vercel.app/#work" target="_blank" rel="noopener noreferrer">my main projects</a> — AI companions, retail agents, computer-vision defense, and supply pipelines. Drag the row sideways, hover a card to flip it, and explore the live demos or code.</p>
+      <p className="page-intro">Four builds I&apos;m proudest of from <a href="https://jyuvarajan26.vercel.app/#work" target="_blank" rel="noopener noreferrer">my main projects</a> — AI companions, retail agents, computer-vision defense, and supply pipelines. Drag the row sideways, hover a card to flip it, and explore the live demos or code.</p>
       <section className="work-gallery" aria-label="Projects">
         <ul className="work-track" ref={trackRef} tabIndex={0} aria-label="Project cards — drag or use arrow keys">
           {projects.map((project, i) => (
             <li className="flip-card" key={project.title}>
               <div className="flip-card-inner">
                 <article className="flip-face panel flip-front">
-                  <div className="flip-front__top">
-                    <p className="eyebrow">{String(i + 1).padStart(2, '0')} / {project.domain}</p>
+                  <div className="flip-front__media">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local project artwork */}
+                    <img src={project.image} alt={`${project.title} artwork`} />
+                    <span className="flip-front__number">{String(i + 1).padStart(2, '0')}</span>
                     {project.status === 'public' && project.live ? (
                       <span className="project-status-badge status-live">Live</span>
                     ) : project.status === 'public' ? (
@@ -75,7 +77,8 @@ export default function WorkGallery() {
                       <span className="project-status-badge status-private">Private</span>
                     )}
                   </div>
-                  <div>
+                  <div className="flip-front__body">
+                    <p className="eyebrow">{project.domain}</p>
                     <h2 className="flip-front__title">{project.title}</h2>
                     <p className="flip-front__outcome">{project.outcome}</p>
                     <p className="flip-front__tags">{project.tags.join(' · ')}</p>

@@ -31,7 +31,7 @@ export default function SkillsPage() {
   return (
     <PageShell index="04" ghost="SKILLS" title="Skills">
       <h1 className="page-title">Skills of {person.name}</h1>
-      <p className="page-intro">My core stack in one place, with hardware and what I&apos;m learning kept separate.</p>
+      <p className="page-intro">My core software stack in one place.</p>
 
       <div className="skill-groups">
         {skillGroups.map((group) => (

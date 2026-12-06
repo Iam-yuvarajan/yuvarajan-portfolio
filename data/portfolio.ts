@@ -121,29 +121,14 @@ export const skillGroups: SkillGroup[] = [
       { name: 'HTML', note: 'Basic', icon: devicon('html5/html5-original') },
       { name: 'CSS', note: 'Basic', icon: devicon('css3/css3-original') },
       { name: 'JavaScript', note: 'Basic', icon: devicon('javascript/javascript-original') },
-      { name: 'Git', note: 'Basic', icon: devicon('git/git-original') },
-      { name: 'GitHub', note: 'Basic', icon: devicon('github/github-original'), invert: true },
+      { name: 'Git', icon: devicon('git/git-original') },
+      { name: 'GitHub', icon: devicon('github/github-original'), invert: true },
       { name: 'VS Code', note: 'Basic', icon: devicon('vscode/vscode-original') },
       { name: 'Docker', note: 'Basic', icon: devicon('docker/docker-original') },
       { name: 'Hugging Face', note: 'Basic', icon: 'hf' },
       { name: 'Claude Code', note: 'Basic', icon: 'claude' },
       { name: 'Vibe coding', note: 'Basic', icon: 'sparkles' },
       { name: 'AI / LLM tools & prompting', note: 'Basic', icon: 'sparkles' },
-      { name: 'Computer Vision', note: 'Basic', icon: devicon('opencv/opencv-original') },
-    ],
-  },
-  {
-    title: 'Hardware',
-    items: [
-      { name: 'Electronics fundamentals', icon: 'cpu' },
-      { name: 'Embedded fundamentals', icon: 'circuit-board' },
-    ],
-  },
-  {
-    title: 'Learning',
-    items: [
-      { name: 'Cloud', note: 'Learning', icon: 'cloud' },
-      { name: 'Cybersecurity', note: 'Learning', icon: 'shield' },
     ],
   },
 ];
